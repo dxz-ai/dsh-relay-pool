@@ -23,8 +23,14 @@ DSH Go 的浏览器登录型模型反代池：把网页登录得到的大模型�
 ## 安装
 
 ```sh
+# 从 GitHub 安装
+dsh plugin --profile web add github:dxz-ai/dsh-relay-pool
+
+# 或从本地目录安装
 dsh plugin --profile web add /path/to/dsh-relay-pool
 ```
+
+仓库：<https://github.com/dxz-ai/dsh-relay-pool>
 
 重启引擎后，在 App 的「反代池」面板里选择服务商、添加账号并复制接入信息。
 
