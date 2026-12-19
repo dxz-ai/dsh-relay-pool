@@ -1,0 +1,75 @@
+{
+  "name": "dsh-relay-pool",
+  "version": "0.4.1",
+  "description": "Browser-login model relay pool for DSH Go: WorkBuddy CN/International + JoyCode, with multi-account pool.",
+  "license": "MIT",
+  "author": "dxz-ai",
+  "homepage": "https://github.com/dxz-ai/dsh-relay-pool#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dxz-ai/dsh-relay-pool.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-go",
+    "relay",
+    "workbuddy",
+    "joycode",
+    "opencode"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "反代池",
+      "en": "Relay Pool"
+    },
+    "icon": "model",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "relaypool-open",
+          "label": {
+            "zh": "反代池",
+            "en": "Relay Pool"
+          },
+          "icon": "model",
+          "effect": {
+            "type": "open",
+            "page": "panel:relaypool"
+          }
+        }
+      ],
+      "panels": [
+        {
+          "id": "relaypool",
+          "title": {
+            "zh": "反代池",
+            "en": "Relay Pool"
+          },
+          "icon": "model",
+          "placement": [
+            "session.tab",
+            "chat.panel",
+            "features"
+          ]
+        }
+      ]
+    }
+  }
+}

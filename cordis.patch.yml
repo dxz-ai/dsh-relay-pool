@@ -1,0 +1,4 @@
+# 浏览器登录型模型反代池：注册插件到宿主 profile。
+- insert:
+    - id: dsh-relay-pool
+      name: dsh-relay-pool
