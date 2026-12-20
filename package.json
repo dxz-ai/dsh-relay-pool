@@ -1,6 +1,6 @@
 {
   "name": "dsh-relay-pool",
-  "version": "0.8.0",
+  "version": "0.9.1",
   "description": "Browser-login model relay pool for DSH Go: WorkBuddy CN/International, JoyCode, AutoClaw CN/International, ZCode, Trae CN/Global, Qoder CN/Global.",
   "license": "MIT",
   "author": "dxz-ai",
