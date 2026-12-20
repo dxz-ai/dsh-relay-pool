@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "title": {
+    "en": "dxz-ai DSH plugins",
+    "zh": "dxz-ai 插件"
+  },
+  "plugins": [
+    {
+      "name": "dsh-relay-pool",
+      "title": {
+        "en": "Relay Pool",
+        "zh": "反代池"
+      },
+      "description": {
+        "zh": "把 WorkBuddy、JoyCode、AutoClaw、ZCode、Trae、Qoder 等账号转成本机 OpenAI 兼容接口的反代池，支持多账号池、积分查询和面板登录。",
+        "en": "Local OpenAI-compatible relay pool for WorkBuddy, JoyCode, AutoClaw, ZCode, Trae and Qoder accounts, with multi-account pooling, credits and native panels."
+      },
+      "author": "dxz-ai",
+      "homepage": "https://github.com/dxz-ai/dsh-relay-pool#readme",
+      "repository": {
+        "url": "https://github.com/dxz-ai/dsh-relay-pool"
+      },
+      "versions": [
+        {
+          "version": "0.9.1",
+          "publishTimestamp": 1797729933,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+          }
+        },
+        {
+          "version": "0.8.0",
+          "publishTimestamp": 1797728788,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+          }
+        },
+        {
+          "version": "0.4.1",
+          "publishTimestamp": 1797723896,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}
