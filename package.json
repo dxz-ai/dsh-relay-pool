@@ -1,7 +1,7 @@
 {
   "name": "dsh-relay-pool",
-  "version": "0.4.1",
-  "description": "Browser-login model relay pool for DSH Go: WorkBuddy CN/International + JoyCode, with multi-account pool.",
+  "version": "0.8.0",
+  "description": "Browser-login model relay pool for DSH Go: WorkBuddy CN/International, JoyCode, AutoClaw CN/International, ZCode, Trae CN/Global, Qoder CN/Global.",
   "license": "MIT",
   "author": "dxz-ai",
   "homepage": "https://github.com/dxz-ai/dsh-relay-pool#readme",
@@ -15,7 +15,12 @@
     "relay",
     "workbuddy",
     "joycode",
-    "opencode"
+    "opencode",
+    "autoclaw",
+    "zhipu",
+    "zcode",
+    "trae",
+    "qoder"
   ],
   "type": "module",
   "main": "lib/index.js",
