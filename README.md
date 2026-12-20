@@ -77,3 +77,4 @@ dsh plugin --profile web add /path/to/dsh-relay-pool
 ## 数据与迁移
 
 从旧版 `local-workbuddy-cn` 升级时，`~/.dsh/.workbuddy-relay` 下的 WorkBuddy 国内版数据会自动复制到 `~/.dsh/.relay-pool/workbuddy/`，原目录保留。
+- 自动签到：支持 WorkBuddy 国内/国际版、AutoClaw 国内/国际版、ZCode、Trae 国内/国际版、Qoder/Qoder 国内版每日自动签到；按北京时间每天每账号一次，失败 30 分钟后重试；面板可开关自动签到、查看今日签到状态和手动「立即签到」；JoyCode 暂无签到接口
