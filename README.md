@@ -107,5 +107,6 @@ dsh plugin --profile web add /path/to/dsh-relay-pool
 - 面板恢复（0.9.43）：移除模型别名输入区块，面板保持之前的网关显示；别名仍可通过 `~/.dsh/.relay-pool/gateway/config.json` 的 `aliases` 配置，模型列表继续只显示有可用账号的供应商
 - 反馈邮箱蓝色（0.9.44）：顶部反馈邮箱文字改成蓝色
 - 反馈邮箱红色（0.9.45）：顶部反馈邮箱文字改为红色
+- 统一网关 Key 复制按钮可见（0.9.48）：精简面板条目（合并接入信息/网关信息文案、登录按钮合排、已登录时添加账号区默认折叠、去掉多余标题），压缩各服务商面板到截断上限以内，修复「复制网关 Key」按钮被面板截断看不到的问题
 - 简介完善（0.9.47）：插件市场与已安装插件详情页的简介统一为完整中文描述
 - 修复与加固（0.9.46）：统一网关 `/v1/messages`、`/v1/models` 支持 Anthropic 标准的 `x-api-key` 鉴权；Anthropic 转换补齐 `tool_result` 图片、流式 `input_tokens`、`reasoning_content`→thinking 块，修正 `finish_reason:'stop'` 带 `tool_calls` 时 `stop_reason` 误判为 `end_turn`；`createUsageMeter.end()` 不再丢无尾换行的最后一行 usage；四家 provider 的 `stream` 默认值改回 OpenAI 规范的 false；WorkBuddy 刷新请求加 15 秒超时，401 刷新后重试 429 不再误判为登录失效；共用 refresh_token 并发刷新同步新凭据；模型冷却中的账号不再被兜底选中；流式响应客户端断开时不再挂起泄漏并发槽；插件卸载/重载时停掉监听释放端口；补 gateway / anthropic-bridge / provider 回归测试
