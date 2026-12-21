@@ -12,8 +12,8 @@
         "zh": "反代池"
       },
       "description": {
-        "zh": "把 WorkBuddy、JoyCode、AutoClaw、ZCode、Trae、Qoder 等账号转成本机 OpenAI 兼容接口的反代池，支持多账号池、积分查询和面板登录。",
-        "en": "Local OpenAI-compatible relay pool for WorkBuddy, JoyCode, AutoClaw, ZCode, Trae and Qoder accounts, with multi-account pooling, credits and native panels."
+        "zh": "把 WorkBuddy、JoyCode、AutoClaw、ZCode、Trae、Qoder 等账号转成本机 OpenAI / Anthropic 兼容接口：多账号池轮换、失败自动换号与续期、统一网关、积分查询、每日自动签到和原生面板，数据只存在本机。",
+        "en": "Turn WorkBuddy, JoyCode, AutoClaw, ZCode, Trae and Qoder accounts into local OpenAI / Anthropic-compatible model endpoints: multi-account pooling, automatic failover and token renewal, a unified gateway, credits lookup, daily auto check-in and native panels. All data stays on this device."
       },
       "author": "dxz-ai",
       "homepage": "https://github.com/dxz-ai/dsh-relay-pool#readme",

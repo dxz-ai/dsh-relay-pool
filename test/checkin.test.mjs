@@ -1,0 +1,69 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { createCheckinManager, summarizeCheckin, beijingDay, checkinStreak } from '../lib/checkin.js'
+
+test('checkin manager: once per day and retry failed after 30 minutes', async () => {
+  const config = { autoCheckin: true }
+  const accounts = [
+    { id: 'a1', nickname: 'A1', checkin: null },
+    { id: 'a2', nickname: 'A2', checkin: null },
+  ]
+  let calls = 0
+  const mgr = createCheckinManager({
+    getConfig: () => config,
+    getAccounts: () => accounts,
+    checkinAccount: async (a) => {
+      calls += 1
+      return a.id === 'a1' ? { outcome: 'claimed', credit: 400, streak: 2 } : { outcome: 'inactive' }
+    },
+    refreshCreditsForAccount: async () => {},
+    saveAccounts: () => {},
+    log: () => {},
+  })
+  const r1 = await mgr.runAll({ manual: true })
+  assert.equal(r1.total, 2)
+  assert.equal(r1.success, 1)
+  assert.equal(r1.failed, 0)
+  assert.equal(calls, 2)
+  assert.equal(mgr.due(accounts[0]), false)
+  assert.equal(mgr.due(accounts[1]), false)
+  const summary = summarizeCheckin(accounts, true)
+  assert.match(summary, /已签 1 个 \+400/)
+  assert.match(summary, /不可签 1 个/)
+  assert.doesNotMatch(summary, /待签/)
+  const r2 = await mgr.runAll({ manual: true })
+  assert.equal(r2.total, 0)
+  assert.equal(calls, 2)
+})
+
+test('checkin manager: failed account retries after retry interval and auto off skips timers', async () => {
+  const config = { autoCheckin: false }
+  const accounts = [{ id: 'a1', nickname: 'A1', checkin: { day: beijingDay(), outcome: 'failed', at: Date.now() - 31 * 60 * 1000 } }]
+  let calls = 0
+  const mgr = createCheckinManager({
+    getConfig: () => config,
+    getAccounts: () => accounts,
+    checkinAccount: async () => { calls += 1; return { outcome: 'done', credit: 50 } },
+    refreshCreditsForAccount: async () => {},
+    saveAccounts: () => {},
+    log: () => {},
+  })
+  const skipped = await mgr.runAll()
+  assert.equal(skipped.skipped, true)
+  assert.equal(calls, 0)
+  const manual = await mgr.runAll({ manual: true })
+  assert.equal(manual.total, 1)
+  assert.equal(calls, 1)
+  assert.equal(accounts[0].checkin.outcome, 'done')
+})
+
+test('checkinStreak does not depend on history order', () => {
+  const now = Date.parse('2026-12-21T04:00:00Z')
+  const account = {
+    checkinHistory: [
+      { day: '2026-12-20', outcome: 'done', streak: 2 },
+      { day: '2026-12-21', outcome: 'done', streak: 3 },
+    ],
+  }
+  assert.equal(checkinStreak(account, now), 3)
+})
