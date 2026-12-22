@@ -127,3 +127,54 @@ test('gateway streaming /v1/messages forwards include_usage and reports input_to
   assert.equal(delta.usage.input_tokens, 11)
   assert.equal(delta.usage.output_tokens, 7)
 })
+
+test('gateway falls back to the next model when the primary is unavailable', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gwfb-'))
+  const mkUpstream = async (handler) => {
+    const port = await freePort()
+    const srv = http.createServer((req, res) => {
+      let raw = ''
+      req.on('data', (c) => (raw += c))
+      req.on('end', () => handler(JSON.parse(raw || '{}'), res))
+    })
+    await new Promise((r) => srv.listen(port, '127.0.0.1', r))
+    return { port, srv }
+  }
+  let aStatus = 429
+  const a = await mkUpstream((body, res) => {
+    res.writeHead(aStatus, { 'content-type': 'application/json' })
+    res.end(JSON.stringify({ error: { message: aStatus === 429 ? 'quota exhausted' : 'bad parameter' } }))
+  })
+  const b = await mkUpstream((body, res) => {
+    res.writeHead(200, { 'content-type': 'application/json' })
+    res.end(JSON.stringify({ id: 'c1', model: body.model, choices: [{ index: 0, message: { role: 'assistant', content: 'from-b' }, finish_reason: 'stop' }], usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 } }))
+  })
+  const relay = (port, models) => ({
+    accessInfo: () => ({ baseURL: `http://127.0.0.1:${port}/v1`, apiKey: 'k', models }),
+    uiState: () => ({ statsAccounts: '1 / 1', hasAccounts: true, modelCount: String(models.length) }),
+  })
+  const port = await freePort()
+  const gw = createGateway({ dir, port, providers: [{ id: 'a', name: 'A', relay: relay(a.port, ['m1']) }, { id: 'b', name: 'B', relay: relay(b.port, ['m2']) }] })
+  await gw.start()
+  t.after(() => { gw.stop(); a.srv.close(); b.srv.close() })
+  const key = gw.accessInfo().apiKey
+
+  const saved = gw.setFallback('a/m1', 'b/m2')
+  assert.equal(saved.ok, true)
+  assert.deepEqual(gw.fallbacks(), [{ model: 'a/m1', targets: ['b/m2'] }])
+
+  const res = await post(port, '/v1/chat/completions', { authorization: `Bearer ${key}` }, { model: 'a/m1', messages: [{ role: 'user', content: 'hi' }] })
+  assert.equal(res.status, 200)
+  assert.equal(JSON.parse(res.text).choices[0].message.content, 'from-b')
+  assert.equal(res.headers['x-relay-model'], 'b/m2')
+  assert.equal(res.headers['x-relay-fallback-from'], 'a/m1')
+
+  // 请求本身有问题（400 bad parameter）不触发回退
+  aStatus = 400
+  const bad = await post(port, '/v1/chat/completions', { authorization: `Bearer ${key}` }, { model: 'a/m1', messages: [{ role: 'user', content: 'hi' }] })
+  assert.equal(bad.status, 400)
+
+  const removed = gw.removeFallback('a/m1')
+  assert.equal(removed.ok, true)
+  assert.equal(gw.fallbacks().length, 0)
+})
