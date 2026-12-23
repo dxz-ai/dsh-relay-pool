@@ -2,8 +2,8 @@
 
 The files in this directory are copied from
 <https://github.com/magpie-community/plugins> (packages/zcode, packages/trae,
-packages/qoder, and packages/zcode/prompt.mjs) and are used as the protocol
-implementation for the ZCode / Trae / Qoder providers in dsh-relay-pool.
+packages/qoder, packages/raccoon, and packages/zcode/prompt.mjs) and are used as the protocol
+implementation for the ZCode / Trae / Qoder / 商汤小浣熊 providers in dsh-relay-pool.
 
 Upstream license: MIT License.
 
