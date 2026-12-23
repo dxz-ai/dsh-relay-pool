@@ -4,7 +4,7 @@
 [![license](https://img.shields.io/github/license/dxz-ai/dsh-relay-pool?color=green)](LICENSE)
 [![release](https://img.shields.io/github/v/release/dxz-ai/dsh-relay-pool)](https://github.com/dxz-ai/dsh-relay-pool/releases)
 
-DSH Go 的登录型模型反代池：把 WorkBuddy、JoyCode、AutoClaw、ZCode、Trae、Qoder、商汤小浣熊、MiniMax Code、CodeArts、Loomy 等平台账号，转成本机 OpenAI / Anthropic 兼容接口，并提供一个统一网关（默认端口 `18760`）。数据只保存在本机。
+DSH Go 的登录型模型反代池：把 WorkBuddy、AutoClaw、ZCode、Trae、Qoder、商汤小浣熊、MiniMax Code、CodeArts、Loomy 等平台账号，转成本机 OpenAI / Anthropic 兼容接口，并提供一个统一网关（默认端口 `18760`）。数据只保存在本机。
 
 - 多账号池：轮换 / 优先 / 均衡 / 粘住四种策略，失败自动换号与自动续期
 - 统一网关：OpenAI `/v1/chat/completions` + Anthropic `/v1/messages`，模型名用 `供应商/模型`
@@ -18,7 +18,6 @@ DSH Go 的登录型模型反代池：把 WorkBuddy、JoyCode、AutoClaw、ZCode�
 | --- | --- | --- |
 | WorkBuddy 国内版 | workbuddy.cn 网页登录 | 18765 |
 | WorkBuddy 国际版 | workbuddy.ai 网页登录 | 18766 |
-| JoyCode（京东云） | joycode.jd.com 网页登录（含扫码） | 18767 |
 | AutoClaw 国内版（智谱） | 手机号 + 短信验证码登录（也可粘贴 Token） | 18768 |
 | AutoClaw 国际版（智谱） | Google / z.ai 网页 OAuth（也可粘贴 Token） | 18769 |
 | ZCode（智谱） | Z.ai / Z.ai 国内 / BigModel 网页登录，或粘贴 GLM Coding Plan API Key | 18770 |
@@ -69,9 +68,9 @@ dsh plugin --profile web add /path/to/dsh-relay-pool
 ## 使用步骤
 
 1. 打开 App 的 **插件** 页，点 **反代池**（输入框上方的「反代池」胶囊也有入口）。
-2. 在「服务商」里选择要用的平台：WorkBuddy 国内版 / 国际版、JoyCode、AutoClaw 国内版 / 国际版、ZCode、Trae 国内版 / 国际版、Qoder / Qoder 国内版、商汤小浣熊、MiniMax Code、CodeArts、Loomy。
+2. 在「服务商」里选择要用的平台：WorkBuddy 国内版 / 国际版、AutoClaw 国内版 / 国际版、ZCode、Trae 国内版 / 国际版、Qoder / Qoder 国内版、商汤小浣熊、MiniMax Code、CodeArts、Loomy。
 3. 按平台登录：
-   - WorkBuddy / JoyCode：点 **添加账号**，在打开的登录页完成网页登录（JoyCode 支持扫码）；回来后点 **刷新**。
+   - WorkBuddy：点 **添加账号**，在打开的登录页完成网页登录；回来后点 **刷新**。
    - AutoClaw 国内版：填手机号 → **发送验证码** → 填验证码 → **登录**。
    - AutoClaw 国际版：选 Google 或 z.ai → **网页登录**，在浏览器完成授权后回面板。
    - AutoClaw 两个版本也可以直接粘贴 accessToken / refreshToken 后点 **导入 Token**。
@@ -89,7 +88,7 @@ dsh plugin --profile web add /path/to/dsh-relay-pool
 说明：
 
 - 统一网关和各供应商 relay 只监听 `127.0.0.1`，不会暴露到局域网；账号凭据与 API Key 存在 `~/.dsh/.relay-pool/`，权限 `0600`。
-- 默认端口：统一网关 `18760`；WorkBuddy 国内版 `18765`、国际版 `18766`、JoyCode `18767`、AutoClaw 国内版 `18768`、国际版 `18769`、ZCode `18770`、Trae 国内版 `18771`、国际版 `18772`、Qoder `18773`、Qoder 国内版 `18774`、商汤小浣熊 `18775`、MiniMax Code `18776`、MiniMax Code 国际版 `18777`、CodeArts 码道 `18778`、Loomy `18779`；端口被占用时插件会重试几秒后报错，不会静默换端口。
+- 默认端口：统一网关 `18760`；WorkBuddy 国内版 `18765`、国际版 `18766`、AutoClaw 国内版 `18768`、国际版 `18769`、ZCode `18770`、Trae 国内版 `18771`、国际版 `18772`、Qoder `18773`、Qoder 国内版 `18774`、商汤小浣熊 `18775`、MiniMax Code `18776`、MiniMax Code 国际版 `18777`、CodeArts 码道 `18778`、Loomy `18779`；端口被占用时插件会重试几秒后报错，不会静默换端口。
 - 登录态由各平台自己维护，插件只在本机转发请求；使用前请自行确认对应平台的账号与使用条款。
 
 ## 数据与迁移
