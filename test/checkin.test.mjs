@@ -67,3 +67,28 @@ test('checkinStreak does not depend on history order', () => {
   }
   assert.equal(checkinStreak(account, now), 3)
 })
+
+test('re-checkin keeps credit and streak recorded earlier the same day', async () => {
+  const config = { autoCheckin: true }
+  const day = beijingDay()
+  const accounts = [{
+    id: 'a1', nickname: 'A1',
+    checkin: { day, outcome: 'claimed', credit: 400, streak: 5, at: Date.now() - 60000 },
+    checkinHistory: [{ day, outcome: 'claimed', credit: 400, streak: 5 }],
+  }]
+  const mgr = createCheckinManager({
+    getConfig: () => config,
+    getAccounts: () => accounts,
+    // 上游对重复签到只返回 already，没有奖励和连签字段
+    checkinAccount: async () => ({ outcome: 'already' }),
+    refreshCreditsForAccount: async () => {},
+    saveAccounts: () => {},
+    log: () => {},
+  })
+  const res = await mgr.runAll({ manual: true, accountId: 'a1', force: true })
+  assert.equal(res.success, 1)
+  assert.equal(accounts[0].checkin.credit, 400)
+  assert.equal(accounts[0].checkin.streak, 5)
+  assert.equal(accounts[0].checkinHistory[0].credit, 400)
+  assert.match(summarizeCheckin(accounts, true), /已签 1 个 \+400/)
+})
