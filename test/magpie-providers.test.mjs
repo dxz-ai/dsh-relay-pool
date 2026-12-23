@@ -47,3 +47,26 @@ test('magpie provider minimax: models config uses provider id minimax-code', asy
   assert.equal(relay.kind, 'minimax')
   assert.equal(relay.uiState().statusText, '未登录')
 })
+
+test('magpie raccoon: account card shows cardName instead of the UUID accountId', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'magpie-name-'))
+  fs.writeFileSync(path.join(dir, 'credential.json'), JSON.stringify({
+    version: 2,
+    accounts: [{
+      id: 'uuid-1',
+      nickname: 'Raccoon-pu-01a2a2ed-3b7f-7760-a797-cb72fb9e0427',
+      credential: {
+        type: 'oauth',
+        access: 'x',
+        accountId: 'Raccoon-pu-01a2a2ed-3b7f-7760-a797-cb72fb9e0427',
+        phone: '159****2109',
+        cardName: '159****2109',
+      },
+      addedAt: 1,
+    }],
+  }))
+  const relay = createMagpieRelay({ dir, port: 0, provider: 'raccoon' })
+  assert.equal(relay.accountRows()[0].title, '159****2109')
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, 'credential.json'), 'utf8'))
+  assert.equal(saved.accounts[0].nickname, '159****2109')
+})
