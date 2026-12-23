@@ -2,10 +2,10 @@
 
 The files in this directory are copied from
 <https://github.com/magpie-community/plugins> (packages/zcode, packages/trae,
-packages/qoder, packages/raccoon, packages/minimax, packages/codearts,
+packages/raccoon, packages/minimax, packages/codearts,
 packages/loomy,
 packages/trae/agentv3.mjs and packages/zcode/prompt.mjs) and are used as the protocol
-implementation for the ZCode / Trae / Qoder / 商汤小浣熊 / MiniMax Code / CodeArts /
+implementation for the ZCode / Trae / 商汤小浣熊 / MiniMax Code / CodeArts /
 Loomy providers in dsh-relay-pool.
 
 Upstream license: MIT License.

@@ -12,8 +12,8 @@
         "zh": "反代池"
       },
       "description": {
-        "zh": "把 WorkBuddy、AutoClaw、ZCode、Trae、Qoder、商汤小浣熊 等账号转成本机 OpenAI / Anthropic 兼容接口：多账号池轮换、失败自动换号与续期、统一网关、积分查询、每日自动签到和原生面板，数据只存在本机。",
-        "en": "Turn WorkBuddy, AutoClaw, ZCode, Trae and Qoder and SenseTime Raccoon accounts into local OpenAI / Anthropic-compatible model endpoints: multi-account pooling, automatic failover and token renewal, a unified gateway, credits lookup, daily auto check-in and native panels. All data stays on this device."
+        "zh": "把 WorkBuddy、AutoClaw、ZCode、Trae、商汤小浣熊 等账号转成本机 OpenAI / Anthropic 兼容接口：多账号池轮换、失败自动换号与续期、统一网关、积分查询、每日自动签到和原生面板，数据只存在本机。",
+        "en": "Turn WorkBuddy, AutoClaw, ZCode, Trae and SenseTime Raccoon accounts into local OpenAI / Anthropic-compatible model endpoints: multi-account pooling, automatic failover and token renewal, a unified gateway, credits lookup, daily auto check-in and native panels. All data stays on this device."
       },
       "author": "dxz-ai",
       "homepage": "https://github.com/dxz-ai/dsh-relay-pool#readme",
