@@ -30,8 +30,8 @@ DSH Go 的登录型模型反代池：把 WorkBuddy、JoyCode、AutoClaw、ZCode�
 | MiniMax Code（MiniMax） | 设备码登录 | 18776 |
 | MiniMax Code 国际版（MiniMax） | 设备码登录 | 18777 |
 | CodeArts 码道（华为云） | 华为云网页登录 | 18778 |
-| Loomy（讯飞） | 短信验证码登录 / 粘贴 session / 只更新网页会话 | 18781 |
-| 小米 MiMo（小米） | 小米账号登录 | 18782 |
+| Loomy（讯飞） | 短信验证码登录 / 粘贴 session / 只更新网页会话 | 18779 |
+| 小米 MiMo（小米） | 小米账号登录 | 18780 |
 
 每个服务商独立目录、独立 API Key、独立账号池与模型列表：`~/.dsh/.relay-pool/<provider>/`。
 
@@ -90,7 +90,7 @@ dsh plugin --profile web add /path/to/dsh-relay-pool
 说明：
 
 - 统一网关和各供应商 relay 只监听 `127.0.0.1`，不会暴露到局域网；账号凭据与 API Key 存在 `~/.dsh/.relay-pool/`，权限 `0600`。
-- 默认端口：统一网关 `18760`；WorkBuddy 国内版 `18765`、国际版 `18766`、JoyCode `18767`、AutoClaw 国内版 `18768`、国际版 `18769`、ZCode `18770`、Trae 国内版 `18771`、国际版 `18772`、Qoder `18773`、Qoder 国内版 `18774`、商汤小浣熊 `18775`、MiniMax Code `18776`、MiniMax Code 国际版 `18777`、CodeArts 码道 `18778`、Loomy `18781`、小米 MiMo `18782`；端口被占用时插件会重试几秒后报错，不会静默换端口。
+- 默认端口：统一网关 `18760`；WorkBuddy 国内版 `18765`、国际版 `18766`、JoyCode `18767`、AutoClaw 国内版 `18768`、国际版 `18769`、ZCode `18770`、Trae 国内版 `18771`、国际版 `18772`、Qoder `18773`、Qoder 国内版 `18774`、商汤小浣熊 `18775`、MiniMax Code `18776`、MiniMax Code 国际版 `18777`、CodeArts 码道 `18778`、Loomy `18779`、小米 MiMo `18780`；端口被占用时插件会重试几秒后报错，不会静默换端口。
 - 登录态由各平台自己维护，插件只在本机转发请求；使用前请自行确认对应平台的账号与使用条款。
 
 ## 数据与迁移
