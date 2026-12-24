@@ -66,3 +66,42 @@ test('magpie raccoon: account card shows cardName instead of the UUID accountId'
   const saved = JSON.parse(fs.readFileSync(path.join(dir, 'credential.json'), 'utf8'))
   assert.equal(saved.accounts[0].nickname, '159****2109')
 })
+
+test('magpie raccoon: 403/200114 does not mark login dead or cool for 30 minutes', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'magpie-rs-'))
+  const net = await import('node:net')
+  const port = await new Promise((resolve, reject) => {
+    const s = net.createServer()
+    s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => resolve(p)) })
+    s.on('error', reject)
+  })
+  const key = 'mg-test-key-1234567890'
+  fs.writeFileSync(path.join(dir, 'config.json'), JSON.stringify({ port, apiKey: key, distribution: 'round-robin', autoCheckin: false }))
+  fs.writeFileSync(path.join(dir, 'credential.json'), JSON.stringify({
+    version: 2,
+    accounts: [{
+      id: 'pu-test', nickname: '159****2109', addedAt: 1,
+      credential: { type: 'oauth', access: 'x', refresh: 'x', expires: Date.now() + 3600 * 1000, accountId: 'Raccoon-pu-test', uid: 'pu-test' },
+    }],
+  }))
+  const realFetch = globalThis.fetch
+  globalThis.fetch = async () => new Response(
+    JSON.stringify({ error: { code: 200114, message: '当前请求无权访问模型服务', type: 'invalid_request_error' } }),
+    { status: 403, headers: { 'content-type': 'application/json' } },
+  )
+  const relay = createMagpieRelay({ dir, port, provider: 'raccoon' })
+  await relay.start()
+  t.after(() => { relay.stop(); globalThis.fetch = realFetch })
+  const res = await realFetch(`http://127.0.0.1:${port}/v1/chat/completions`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ model: 'raccoon-8c4485', messages: [{ role: 'user', content: 'hi' }], stream: false }),
+  })
+  assert.equal(res.status, 502)
+  const body = await res.json()
+  assert.match(body.error.message, /200114/)
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, 'credential.json'), 'utf8')).accounts[0]
+  assert.equal(saved.expired, false)
+  assert.match(saved.error, /上游拒绝模型服务/)
+  assert.ok(saved.cooldownUntil - Date.now() <= 61 * 1000, 'short cooldown, not 30 minutes')
+})
