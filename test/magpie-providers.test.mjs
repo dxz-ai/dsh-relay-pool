@@ -5,7 +5,6 @@ import os from 'node:os'
 import path from 'node:path'
 import { createMagpieRelay } from '../lib/magpie.js'
 import { MiniMaxCodeAuthPlugin, MiniMaxCodeGlobalAuthPlugin } from '../lib/vendor/minimax/index.mjs'
-import { CodeArtsAuthPlugin } from '../lib/vendor/codearts/index.mjs'
 import { LoomyAuthPlugin } from '../lib/vendor/loomy/index.mjs'
 
 const client = () => ({
@@ -17,7 +16,6 @@ const magpie = { options: () => ({}), option: () => undefined }
 const NEW = {
   minimax: { plugin: MiniMaxCodeAuthPlugin, id: 'minimax-code', methods: 1 },
   'minimax-global': { plugin: MiniMaxCodeGlobalAuthPlugin, id: 'minimax-code-global', methods: 1 },
-  codearts: { plugin: CodeArtsAuthPlugin, id: 'codearts', methods: 1 },
   loomy: { plugin: LoomyAuthPlugin, id: 'loomy', methods: 3 },
 }
 
