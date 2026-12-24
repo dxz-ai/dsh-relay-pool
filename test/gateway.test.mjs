@@ -178,3 +178,21 @@ test('gateway falls back to the next model when the primary is unavailable', asy
   assert.equal(removed.ok, true)
   assert.equal(gw.fallbacks().length, 0)
 })
+
+test('gateway /health requires the api key', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gwh-'))
+  const port = await freePort()
+  const relay = {
+    accessInfo: () => ({ baseURL: 'http://127.0.0.1:1/v1', apiKey: 'k', models: ['m1'] }),
+    uiState: () => ({ statsAccounts: '1 / 1', hasAccounts: true, modelCount: '1' }),
+  }
+  const gw = createGateway({ dir, port, providers: [{ id: 'fake', name: 'Fake', relay }] })
+  await gw.start()
+  t.after(() => gw.stop())
+  const key = gw.accessInfo().apiKey
+  const anon = await get(port, '/health', {})
+  assert.equal(anon.status, 401)
+  const authed = await get(port, '/health', { authorization: `Bearer ${key}` })
+  assert.equal(authed.status, 200)
+  assert.equal(JSON.parse(authed.text).ok, true)
+})

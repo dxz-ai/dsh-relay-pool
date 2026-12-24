@@ -70,3 +70,45 @@ test('mapLimit stops taking items after a rejection', async () => {
   await new Promise((r) => setTimeout(r, 50))
   assert.equal(called, 2)
 })
+
+test('appendLogLine rotates when file exceeds maxBytes and keeps backups', async () => {
+  const fs = await import('node:fs')
+  const os = await import('node:os')
+  const path = await import('node:path')
+  const { appendLogLine } = await import('../lib/limits.js')
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'logrot-'))
+  const file = path.join(dir, 'relay.log')
+  for (let i = 0; i < 20; i += 1) appendLogLine(file, 'x'.repeat(50) + '\n', { maxBytes: 200, backups: 2 })
+  const names = fs.readdirSync(dir).sort()
+  assert.deepEqual(names, ['relay.log', 'relay.log.1', 'relay.log.2'])
+  assert.ok(fs.statSync(file).size <= 200)
+})
+
+test('withTimeoutSignal aborts on timeout and is cleared by clear()', async () => {
+  const { withTimeoutSignal } = await import('../lib/limits.js')
+  const outer = new AbortController()
+  const t = withTimeoutSignal(outer.signal, 20)
+  await new Promise((r) => setTimeout(r, 50))
+  assert.equal(t.signal.aborted, true)
+  t.clear()
+  const t2 = withTimeoutSignal(outer.signal, 5000)
+  outer.abort()
+  assert.equal(t2.signal.aborted, true)
+  t2.clear()
+})
+
+test('semaphore acquire cancels a waiter when its signal aborts', async () => {
+  const acquire = createSemaphore(1)
+  const first = await acquire()
+  const ac = new AbortController()
+  const waiting = acquire(ac.signal)
+  ac.abort()
+  const noop = await waiting
+  assert.equal(typeof noop, 'function')
+  noop() // no-op release must not free the held slot
+  first()
+  // the slot is free again: a new acquire succeeds immediately
+  const again = await acquire()
+  assert.equal(typeof again, 'function')
+  again()
+})
