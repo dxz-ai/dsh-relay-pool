@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { retryAfterMs, createSemaphore, backoffCooldown } from '../lib/limits.js'
+import { retryAfterMs, createSemaphore, backoffCooldown, mapLimit } from '../lib/limits.js'
 
 test('retryAfterMs parses seconds and dates', () => {
   const headers = (v) => ({ get: (k) => (k.toLowerCase() === 'retry-after' ? v : null) })
@@ -54,4 +54,19 @@ test('semaphore release is idempotent', async () => {
   }
   await Promise.all([run(), run()])
   assert.equal(peak, 1)
+})
+
+test('mapLimit stops taking items after a rejection', async () => {
+  let called = 0
+  await assert.rejects(
+    () => mapLimit([1, 2, 3, 4, 5], 2, async (x) => {
+      called += 1
+      if (x === 1) throw new Error('boom')
+      await new Promise((r) => setTimeout(r, 10))
+      return x
+    }),
+    /boom/,
+  )
+  await new Promise((r) => setTimeout(r, 50))
+  assert.equal(called, 2)
 })

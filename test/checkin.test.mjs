@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createCheckinManager, summarizeCheckin, beijingDay, checkinStreak } from '../lib/checkin.js'
+import { createCheckinManager, summarizeCheckin, beijingDay, checkinStreak, normalizeCheckin, checkinShort } from '../lib/checkin.js'
 
 test('checkin manager: once per day and retry failed after 30 minutes', async () => {
   const config = { autoCheckin: true }
@@ -91,4 +91,45 @@ test('re-checkin keeps credit and streak recorded earlier the same day', async (
   assert.equal(accounts[0].checkin.streak, 5)
   assert.equal(accounts[0].checkinHistory[0].credit, 400)
   assert.match(summarizeCheckin(accounts, true), /已签 1 个 \+400/)
+})
+
+test('captcha with credit counts as claimed (shows credit, streak kept)', () => {
+  const rec = normalizeCheckin({ outcome: 'captcha', credit: 10 })
+  assert.equal(rec.outcome, 'claimed')
+  assert.equal(rec.credit, 10)
+  const day = beijingDay()
+  assert.match(checkinShort({ day, ...rec }), /今日已签 \+10/)
+  assert.equal(checkinStreak({ checkin: { day, ...rec } }), 1)
+})
+
+test('captcha without credit stays ineligible', () => {
+  assert.equal(normalizeCheckin({ outcome: 'captcha' }).outcome, 'ineligible')
+})
+
+test('checkin until is passed through and due() waits for it', async () => {
+  const day = beijingDay()
+  const until = Date.now() + 3600 * 1000
+  const accounts = [{ id: 'a1', checkin: { day, outcome: 'failed', message: 'blocked for security', until, at: Date.now() - 31 * 60 * 1000 } }]
+  let calls = 0
+  const mgr = createCheckinManager({
+    getConfig: () => ({ autoCheckin: true }), getAccounts: () => accounts,
+    checkinAccount: async () => { calls += 1; return { outcome: 'done' } },
+    refreshCreditsForAccount: async () => {}, saveAccounts: () => {}, log: () => {},
+  })
+  assert.equal(mgr.due(accounts[0]), false)
+  await mgr.runAll()
+  assert.equal(calls, 0)
+  accounts[0].checkin.until = Date.now() - 1000
+  assert.equal(mgr.due(accounts[0]), true)
+})
+
+test('failed record without at can retry same day', () => {
+  const day = beijingDay()
+  const accounts = [{ id: 'a1', checkin: { day, outcome: 'failed', message: 'x' } }]
+  const mgr = createCheckinManager({
+    getConfig: () => ({ autoCheckin: true }), getAccounts: () => accounts,
+    checkinAccount: async () => ({ outcome: 'done' }),
+    refreshCreditsForAccount: async () => {}, saveAccounts: () => {}, log: () => {},
+  })
+  assert.equal(mgr.due(accounts[0]), true)
 })

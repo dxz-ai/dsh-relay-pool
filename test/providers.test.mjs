@@ -138,3 +138,24 @@ test('workbuddy: accounts sharing a refresh_token both get the new credential', 
   assert.equal(refreshCalls, 1)
   for (const a of saved()) assert.equal(a.credential.access_token, 'tok-new')
 })
+
+test('workbuddy: blocked-for-security checkin keeps its until and will not retry before then', async (t) => {
+  const { relay, saved } = await setup(t, [account('a1', 'tok-1')], async (url) => {
+    const u = String(url)
+    if (u.includes('checkin-activity-status')) return new Response(JSON.stringify({ code: 0, data: { active: true, today_checked_in: false } }), { headers: { 'content-type': 'application/json' } })
+    if (u.includes('daily-checkin')) return new Response(JSON.stringify({ code: 1005, msg: 'blocked for security' }), { headers: { 'content-type': 'application/json' } })
+    return new Response('{}', { headers: { 'content-type': 'application/json' } })
+  })
+  const res = await relay.runCheckin('a1', {})
+  assert.equal(res.failed, 1)
+  const rec = saved()[0].checkin
+  assert.equal(rec.outcome, 'failed')
+  assert.equal(rec.message, 'blocked for security')
+  // workbuddy.checkinRefused 算出的 until 应该被 checkin.js 透传、被 due() 消费
+  assert.ok(Number(rec.until) > Date.now(), 'until should be in the future')
+  const { createCheckinManager } = await import('../lib/checkin.js')
+  const acct = saved()[0]
+  const mgr = createCheckinManager({ getConfig: () => ({ autoCheckin: false }), getAccounts: () => [acct], checkinAccount: async () => ({}) })
+  assert.equal(mgr.due(acct, Date.now() + 31 * 60 * 1000), false, 'no retry 30 min later, before until')
+  assert.equal(mgr.due(acct, Number(rec.until) + 1), true, 'retry after until passes')
+})
