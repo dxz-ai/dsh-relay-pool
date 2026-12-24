@@ -18,16 +18,16 @@ DSH Go 的登录型模型反代池：把 WorkBuddy、AutoClaw、ZCode、Trae、�
 | --- | --- | --- |
 | WorkBuddy 国内版 | workbuddy.cn 网页登录 | 18765 |
 | WorkBuddy 国际版 | workbuddy.ai 网页登录 | 18766 |
-| AutoClaw 国内版（智谱） | 手机号 + 短信验证码登录（也可粘贴 Token） | 18767 |
-| AutoClaw 国际版（智谱） | Google / z.ai 网页 OAuth（也可粘贴 Token） | 18768 |
-| ZCode（智谱） | Z.ai / Z.ai 国内 / BigModel 网页登录，或粘贴 GLM Coding Plan API Key | 18769 |
-| Trae 国内版（字节） | trae.cn 网页授权（个人 / 企业版） | 18770 |
-| Trae 国际版（字节） | trae.ai 网页授权（个人 / 企业版） | 18771 |
-| 商汤小浣熊（商汤） | 网页登录（本机回环回调），或粘贴回调链接 / Token | 18772 |
-| MiniMax Code（MiniMax） | 设备码登录 | 18773 |
-| MiniMax Code 国际版（MiniMax） | 设备码登录 | 18774 |
-| CodeArts 码道（华为云） | 华为云网页登录 | 18775 |
-| Loomy（讯飞） | 短信验证码登录 / 粘贴 session / 只更新网页会话 | 18776 |
+| AutoClaw 国内版（智谱） | 手机号 + 短信验证码登录（也可粘贴 Token） | 18768 |
+| AutoClaw 国际版（智谱） | Google / z.ai 网页 OAuth（也可粘贴 Token） | 18769 |
+| ZCode（智谱） | Z.ai / Z.ai 国内 / BigModel 网页登录，或粘贴 GLM Coding Plan API Key | 18770 |
+| Trae 国内版（字节） | trae.cn 网页授权（个人 / 企业版） | 18771 |
+| Trae 国际版（字节） | trae.ai 网页授权（个人 / 企业版） | 18772 |
+| 商汤小浣熊（商汤） | 网页登录（本机回环回调），或粘贴回调链接 / Token | 18775 |
+| MiniMax Code（MiniMax） | 设备码登录 | 18776 |
+| MiniMax Code 国际版（MiniMax） | 设备码登录 | 18777 |
+| CodeArts 码道（华为云） | 华为云网页登录 | 18778 |
+| Loomy（讯飞） | 短信验证码登录 / 粘贴 session / 只更新网页会话 | 18779 |
 
 每个服务商独立目录、独立 API Key、独立账号池与模型列表：`~/.dsh/.relay-pool/<provider>/`。
 
@@ -85,7 +85,7 @@ dsh plugin --profile web add /path/to/dsh-relay-pool
 说明：
 
 - 统一网关和各供应商 relay 只监听 `127.0.0.1`，不会暴露到局域网；账号凭据与 API Key 存在 `~/.dsh/.relay-pool/`，权限 `0600`。
-- 默认端口：统一网关 `18760`；WorkBuddy 国内版 `18765`、国际版 `18766`、AutoClaw 国内版 `18767`、国际版 `18768`、ZCode `18769`、Trae 国内版 `18770`、国际版 `18771`、商汤小浣熊 `18772`、MiniMax Code `18773`、MiniMax Code 国际版 `18774`、CodeArts 码道 `18775`、Loomy `18776`；端口被占用时插件会重试几秒后报错，不会静默换端口。
+- 默认端口：统一网关 `18760`；WorkBuddy 国内版 `18765`、国际版 `18766`、AutoClaw 国内版 `18768`、国际版 `18769`、ZCode `18770`、Trae 国内版 `18771`、国际版 `18772`、商汤小浣熊 `18775`、MiniMax Code `18776`、MiniMax Code 国际版 `18777`、CodeArts 码道 `18778`、Loomy `18779`；端口被占用时插件会重试几秒后报错，不会静默换端口。
 - 登录态由各平台自己维护，插件只在本机转发请求；使用前请自行确认对应平台的账号与使用条款。
 
 ## 数据与迁移

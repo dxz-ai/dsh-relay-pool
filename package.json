@@ -1,6 +1,6 @@
 {
   "name": "dsh-relay-pool",
-  "version": "0.9.77",
+  "version": "0.9.76",
   "description": "登录 WorkBuddy、AutoClaw、ZCode、Trae、商汤小浣熊、MiniMax Code、CodeArts、Loomy 等平台账号，转成本机可用的 OpenAI / Anthropic 兼容模型接口：多账号池轮换与粘住、失败自动换号和 token 续期、统一入口网关、积分与额度查询、每日自动签到，带原生管理面板，账号数据只保存在本机。",
   "license": "MIT",
   "author": "dxz-ai <304892261@qq.com>",
