@@ -25,3 +25,13 @@ test('panel provider action ignores prototype keys (constructor / __proto__)', a
     stop?.()
   })
 })
+
+test('panel has a feedback button that opens the GitHub Issues page', async () => {
+  const { registerUi } = await import('../lib/index.js')
+  let panel = null
+  registerUi({ dshGo: { panel(id, def) { panel = def } } })
+  const res = panel.actions.feedback(null, { locale: 'zh' })
+  assert.equal(res.link, 'https://github.com/dxz-ai/dsh-relay-pool/issues/new/choose')
+  const tree = panel.view(null, { locale: 'zh' })
+  assert.match(JSON.stringify(tree), /去 GitHub Issues 反馈/)
+})
