@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用说明
+    url: https://github.com/dxz-ai/dsh-relay-pool#readme
+    about: 安装、登录和接入说明
