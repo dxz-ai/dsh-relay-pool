@@ -32,58 +32,8 @@
           }
         },
         {
-          "version": "0.9.81",
-          "publishTimestamp": 1798160788,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
-          }
-        },
-        {
-          "version": "0.9.80",
-          "publishTimestamp": 1798108425,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
-          }
-        },
-        {
           "version": "0.9.74",
           "publishTimestamp": 1797997279,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
-          }
-        },
-        {
-          "version": "0.9.73",
-          "publishTimestamp": 1797996093,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
-          }
-        },
-        {
-          "version": "0.9.72",
-          "publishTimestamp": 1797986414,
-          "source": {
-            "type": "npm"
-          },
-          "engines": {
-            "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
-          }
-        },
-        {
-          "version": "0.9.57",
-          "publishTimestamp": 1797933675,
           "source": {
             "type": "npm"
           },
